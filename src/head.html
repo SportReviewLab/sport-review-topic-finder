@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="bi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体育综述选刊与选题 · Sport review journal &amp; topic finder</title>
+<meta name="claude:search" content="A bilingual Chinese and English web tool for choosing sport-related review topics and SCI/SSCI journals. It maps hot topics from PubMed reviews, checks a planned topic for novelty against PubMed, lists suitable journals with metrics, and turns two bibliometric papers into concrete topic advice. It looks like a data dashboard with tabs, charts and tables. Also called a topic finder, journal selector or literature-gap checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<meta name="description" content="Bilingual (Chinese/English) open-source toolkit for choosing sport-related review topics and SCI/SSCI journals, linked to PubMed.">
+<style>
+/* VOICE: a coach's scouting board — precise, data-first, no decoration beyond the track.
+   IDEA: an athletics results board: topics run in lanes, journals are entrants with split times (review days).
+   PICTURE: the topic "track map" — a scatter of 57 topics by volume vs growth, lanes as background bands.
+   COLOUR and TYPE: tartan-track red #d4462a as accent on deep infield ink #10202b / white; Barlow Condensed numerals + Noto Sans SC.
+   LAYOUT: sticky lane-tab nav, each view a full band; tables scroll, details open in a side sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#0d1a23);--card:light-dark(#ffffff,#13242f);--ink:light-dark(#10202b,#e8eef2);--mute:light-dark(#5b6b75,#93a6b2);--line:light-dark(#dfe3e2,#24394a);--acc:#d4462a;--acc2:light-dark(#1f5f8b,#6fb3e0);--good:light-dark(#2d7a4f,#6cc495);--warn:light-dark(#b7791f,#e7b25a);--lane:light-dark(#f0ece4,#112532)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,40px)}h2{font-size:24px}h3{font-size:17px}
+.num,.big{font-family:"Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#10202b;color:#fff;padding:22px max(4vw,16px) 0}
+header p{color:#b9c8d1;margin:.2em 0 14px;max-width:70ch}
+nav{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;z-index:5;background:#10202b;padding:0 max(4vw,16px);border-bottom:4px solid var(--acc)}
+nav a{flex:none;color:#cfdbe2;text-decoration:none;padding:12px 16px;font-weight:500;border-radius:8px 8px 0 0}
+nav a.on{background:var(--acc);color:#fff}
+.band{padding:24px max(4vw,16px) 40px;max-width:1320px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .big{font-size:clamp(28px,4.5vw,38px);line-height:1;color:var(--ink)}.kpi small{color:var(--mute);display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:420px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.sm{min-height:220px}.fig.xs{min-height:150px}
+svg text{font:12px "Noto Sans SC",sans-serif;fill:var(--mute)}
+.mute{color:var(--mute)}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--lane);margin:1px 2px;white-space:nowrap}
+.st-新兴{background:#d4462a;color:#fff}.st-快速上升{background:#e8835f;color:#fff}.st-稳步上升{background:#f2c7a8;color:#3b1d10}.st-成熟平稳{background:var(--lane)}.st-相对降温{background:#c9d4da;color:#253540}.st-热度回落{background:#9aa9b3;color:#fff}
+.z1{background:#d4462a;color:#fff}.z2{background:#e8835f;color:#fff}.z3{background:#f2c7a8;color:#3b1d10}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap;font-weight:500;color:var(--mute)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--lane);cursor:pointer}
+.scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:4px}
+input,select,button{font:inherit;font-size:15px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+button{cursor:pointer;background:var(--ink);color:var(--bg);border:0;padding:8px 14px}
+button:disabled{opacity:.45;cursor:not-allowed}button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
+.barrow{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.sheet{position:fixed;inset:0 0 0 auto;width:min(620px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 40px #0004;transform:translateX(105%);transition:transform .25s;z-index:20;overflow:auto;padding:20px}
+.sheet.on{transform:none}@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+.sheet dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:14px}.sheet dt{color:var(--mute)}.sheet dd{margin:0}
+.rec{border-left:4px solid var(--acc);padding:10px 14px;background:var(--lane);border-radius:0 10px 10px 0;margin:10px 0}
+.empty{padding:30px;text-align:center;color:var(--mute)}

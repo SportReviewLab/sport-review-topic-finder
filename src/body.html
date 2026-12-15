@@ -1,0 +1,150 @@
+.note{font-size:13px;color:var(--mute)}.badge{display:inline-block;margin:0 0 12px;padding:3px 10px;border-radius:99px;background:#1e3442;color:#cfe6f5;font-size:13px}.badge.ok{background:#1f5f3f;color:#d9f5e4}.badge.warn{background:#6b4a12;color:#fde9c5}.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}.grid4 label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:4px}textarea{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:120px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px}.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.vc{border-left:6px solid var(--line);padding:10px 14px;border-radius:0 10px 10px 0;background:var(--lane)}.vc.g{border-color:#2d8a57}.vc.a{border-color:#d69e2e}.vc.r{border-color:#c0392b}.vc .lvl{font-weight:700;margin-bottom:2px}details summary{cursor:pointer;color:var(--acc2);margin:6px 0}a.chip{text-decoration:none;display:inline-flex;align-items:center}.lvItem{padding:10px 0;border-bottom:1px solid var(--line)}.lvItem a{color:var(--ink);font-weight:500;text-decoration:none}.lvItem a:hover{text-decoration:underline}
+@media(max-width:600px){.barrow{grid-template-columns:8em minmax(0,1fr) 3em}.sheet dl{grid-template-columns:6.5em minmax(0,1fr)}}
+/* bilingual */
+.en{color:var(--mute);font-size:.88em;margin-left:.4em;font-weight:400}
+.en.blk,p.en,div.en,li .en.blk{display:block;margin-left:0}
+html[data-lang=zh] .en{display:none!important}
+html[data-lang=en] .zh{display:none!important}
+html[data-lang=bi] .enx{display:none!important}
+html[data-lang=en] .en{color:inherit;font-size:inherit;margin-left:0;opacity:1}
+nav .en,header .en,button .en,.chip .en,.tag .en,.badge .en,.kpi small .en{color:inherit;opacity:.8}
+th .en,.barrow .en,.kpit .en,td .en.blk{display:block;margin-left:0;font-size:.82em}
+html[data-lang=en] th .en,html[data-lang=en] .barrow .en{font-size:inherit}
+h1 .en{display:block;margin:4px 0 0;font-size:.5em;color:#b9c8d1}
+h2 .en,h3 .en{font-size:.7em}
+.hrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.langsw{display:inline-flex;border:1px solid #3a5566;border-radius:99px;overflow:hidden;flex:none}
+.langsw button{background:transparent;color:#cfdbe2;border:0;border-radius:0;min-height:34px;padding:4px 12px;font-size:13px}
+.langsw button.on{background:var(--acc);color:#fff}
+.barrow{grid-template-columns:12em minmax(0,1fr) 3.5em;line-height:1.25}
+.kpit{font:700 17px/1.3 "Noto Sans SC",sans-serif;display:block}
+.zt{font-size:13px;margin-top:2px}
+.trbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.trbar button{min-height:32px;padding:4px 12px;font-size:13px}
+code{font-size:12px;word-break:break-all}
+.tten{font-weight:500}.ttzh{font-size:13px;color:var(--mute)}
+.reflist li{margin:4px 0}
+/* literature guidance */
+.litc{border-left:6px solid var(--line)}.litc.lv-g{border-left-color:#2d8a57}.litc.lv-a{border-left-color:#d69e2e}.litc.lv-r{border-left-color:#c0392b}
+.litc h3{margin-top:0}.litc h4{margin:14px 0 6px;font-size:14px}.refl{margin:4px 0 0 1.1em;padding:0}.refl li{margin:3px 0;font-size:13px}.refl a{color:var(--ink)}
+.tag.lc-hot{background:#7a2e1c;color:#ffe3d6}.tag.lc-core{background:#1f3f66;color:#dbe9ff}.tag.lc-faded{background:#4a4f55;color:#e6e8ea}.tag.lc-shift{background:#6b4a12;color:#fde9c5}.tag.lc-emerg{background:#4b2a6b;color:#efe0ff}.tag.lc-kw{background:#155e63;color:#d6fbff}.tag.lc-gap,.tag.lc-pick{background:#1f5f3f;color:#d9f5e4}
+a.tag{text-decoration:none}.relbar{display:inline-block;height:8px;border-radius:4px;vertical-align:middle;margin-right:6px}.lit-bl li{margin:6px 0}
+.callout{border:1px solid #2d8a57;background:linear-gradient(90deg,rgba(45,138,87,.18),transparent);border-radius:14px;padding:14px 18px;margin:0 0 14px}.callout a{color:var(--acc2);font-weight:600}
+td .vtext{font-size:13px;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+<div class="hrow"><h1><span class="zh">体育相关综述 · SCI/SSCI 期刊选刊与选题</span><span class="en">Sport-related reviews · SCI/SSCI journal &amp; topic finder</span></h1>
+<div class="langsw" id="langSw" role="group" aria-label="Language"><button type="button" data-l="bi">中英对照</button><button type="button" data-l="zh">中文</button><button type="button" data-l="en">English</button></div></div>
+<p id="sub">数据加载中… Loading…</p><p id="liveBadge" class="badge">…</p>
+</header>
+<nav id="nav">
+<a href="#overview"><span class="zh">总览</span><span class="en">Overview</span></a><a href="#lit"><span class="zh">文献启示</span><span class="en">Literature guidance</span></a><a href="#live"><span class="zh">最新动态</span><span class="en">Latest</span></a><a href="#topics"><span class="zh">热点方向</span><span class="en">Hot topics</span></a><a href="#workbench"><span class="zh">选题工作台</span><span class="en">Topic workbench</span></a><a href="#journals"><span class="zh">期刊库</span><span class="en">Journals</span></a><a href="#advisor"><span class="zh">选刊助手</span><span class="en">Journal finder</span></a><a href="#advice"><span class="zh">研究方向建议</span><span class="en">Research directions</span></a><a href="#about"><span class="zh">数据说明</span><span class="en">About the data</span></a>
+</nav>
+
+<section class="view band" id="v-overview">
+<div id="litCallout"></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<div class="card"><h2><span class="zh">热点地图：体量 × 增速</span><span class="en">Topic map: volume × growth</span></h2><p class="note zh">横轴：2023–2025 年体育综述篇数（对数）；纵轴：相对增速（2023–25 占比 ÷ 2018–20 占比）。右上为"大而快"，左上为"小而快"的新兴方向。点击圆点查看详情。</p><p class="note en">X: sport-related reviews in 2023–2025 (log scale); Y: relative growth (share in 2023–25 ÷ share in 2018–20). Top right = large and fast; top left = small but fast (emerging). Click a dot for details.</p><div class="fig" id="map"></div></div>
+<div class="card"><h2><span class="zh">增速最快的 12 个方向</span><span class="en">12 fastest-growing topics</span></h2><p class="note zh">已排除 COVID-19、电子竞技等近两年明显回落的方向。</p><p class="note en">Topics that clearly fell back in the last two years (e.g. COVID-19, esports) are excluded.</p><div id="fastList"></div><h3 style="margin-top:18px"><span class="zh">全部体育综述年发文量</span><span class="en">Sport-related reviews per year</span></h3><div class="fig xs" id="totLine"></div></div>
+</div>
+<div class="card"><h2><span class="zh">16 个大方向在中科院 1–3 区期刊中的分布</span><span class="en">16 broad directions in CAS zone 1–3 journals</span></h2><div id="broadBars"></div></div>
+</section>
+
+<section class="view band" id="v-lit"><div id="litBox"><div class="card"><div class="empty"><span class="zh">加载中…</span><span class="en">Loading…</span></div></div></div></section>
+<section class="view band" id="v-live">
+<div class="card" id="liveStatus"><h2><span class="zh">与 PubMed 实时联动</span><span class="en">Live link to PubMed</span></h2><p class="note" id="liveMsg">…</p><div class="filters"><button type="button" id="syncBtn"><span class="zh">立即同步</span><span class="en">Sync now</span></button><label><span><span class="zh">时间范围</span><span class="en">Period</span></span><select id="lvRange"></select></label><label><span><span class="zh">细分方向</span><span class="en">Topic</span></span><select id="lvTopic"></select></label><label><span>&nbsp;</span><span><input type="checkbox" id="lvCas"> <span class="zh">只看中科院 1–3 区期刊</span><span class="en">CAS zones 1–3 only</span></span></label></div></div>
+<div class="kpis" id="lvKpis"></div>
+<div class="grid2"><div class="card"><h2><span class="zh">新增综述的方向分布</span><span class="en">Topics of new reviews</span></h2><div id="lvTopics"></div></div><div class="card"><h2><span class="zh">新增最多的期刊</span><span class="en">Journals with most new reviews</span></h2><div id="lvJournals"></div></div></div>
+<div class="card"><h2><span class="zh">最新收录的体育相关综述</span><span class="en">Newest sport-related reviews</span></h2><p class="note zh">数据来自 PubMed（按同步日期倒序，最多 150 篇）。只保留与体育相关的记录，"caution should be exercised"这类非体育含义的命中会被自动剔除。中文译名由 Claude 翻译，仅供参考。</p><p class="note en">From PubMed, newest first (up to 150). Only sport-related records are kept; hits on non-sport senses such as "caution should be exercised" are removed automatically. Chinese titles are machine-translated by Claude for reference.</p><div class="trbar" id="lvTr"></div><div id="lvList"></div></div>
+</section>
+
+<section class="view band" id="v-workbench">
+<div class="card">
+<h2><span class="zh">选题工作台：从热门方向落到可写、可发的具体题目</span><span class="en">Topic workbench: from a hot area to a topic that can be written and published</span></h2>
+<p class="note zh">四步：① 选热门方向 A → ② 组合切入点 B、人群 C、附加限定 → ③ 用 PubMed 实时体检：证据量（能不能写）、同题综述（有没有新意）、发过同类综述的期刊（有没有人收）、增长趋势（热不热）→ ④ 保存到清单比较。<b>所有检索都只在体育相关文献中进行</b>：如果 A/B/C/附加限定里有一组检索词全是体育概念（如运动员、ACL 损伤、抗阻训练），结果本身就与体育相关；否则自动追加一组体育检索词。每次体检约 10 次 PubMed 查询。</p>
+<p class="note en">Four steps: ① pick a hot area A → ② combine it with an angle B, a population C and optional limits → ③ run a live PubMed check: evidence volume (can it be written?), existing reviews (is it new?), journals that published similar reviews (will it be published?) and growth (is it hot?) → ④ save and compare. <b>All searches stay within sport-related literature</b>: if one concept block consists only of sport concepts (e.g. athletes, ACL injury, resistance training), results are sport-related by construction; otherwise a set of sport terms is added automatically. Each check runs about 10 PubMed queries.</p>
+<div class="filters">
+<label><span><span class="zh">热门方向（A）</span><span class="en">Hot area (A)</span></span><select id="wbA"></select></label>
+<label><span><span class="zh">切入点（B）</span><span class="en">Angle (B)</span></span><select id="wbB"></select></label>
+<label><span><span class="zh">人群（C）</span><span class="en">Population (C)</span></span><select id="wbC"></select></label>
+<label><span><span class="zh">研究问题类型</span><span class="en">Question type</span></span><select id="wbD"></select></label>
+<label><span><span class="zh">体育语境</span><span class="en">Sport context</span></span><select id="wbSp"></select></label>
+</div>
+<details id="wbAdv"><summary><span class="zh">高级：查看或编辑检索词（每行一个 PubMed 检索词；连接器不支持 * 通配符，单次最多 20 个运算符）</span><span class="en">Advanced: view or edit search terms (one PubMed term per line; no * wildcards; at most 20 operators per query)</span></summary>
+<div class="grid4"><label><span><span class="zh">A 方向</span><span class="en">A area</span></span><textarea id="wbTA"></textarea></label><label><span><span class="zh">B 切入点</span><span class="en">B angle</span></span><textarea id="wbTB"></textarea></label><label><span><span class="zh">C 人群</span><span class="en">C population</span></span><textarea id="wbTC"></textarea></label><label><span><span class="zh">附加限定（如结局、研究设计）</span><span class="en">Extra limits (outcome, design…)</span></span><textarea id="wbTD"></textarea></label></div>
+</details>
+<p class="note" id="wbQ"></p>
+<div class="filters"><button type="button" id="wbRun"><span class="zh">开始体检</span><span class="en">Run check</span></button><button type="button" class="ghost" id="wbSave" disabled><span class="zh">保存到我的选题清单</span><span class="en">Save to my list</span></button><button type="button" class="ghost" id="wbCopy"><span class="zh">复制检索式</span><span class="en">Copy query</span></button></div>
+<p class="note" id="wbMsg"></p>
+</div>
+<div id="wbOut"></div>
+<div class="grid2"><div class="card"><h2><span class="zh">这个方向可以往哪里切</span><span class="en">Where this area can be cut</span></h2><div id="wbCands"></div></div><div class="card"><h2><span class="zh">我的选题清单</span><span class="en">My topic list</span></h2><div id="wbList"><div class="empty">…</div></div></div></div>
+<div class="card" id="wbAI"></div>
+<div class="card" id="wbGuide">
+<h2><span class="zh">怎么判断一个题目"可写、可发"：方法与依据（运动医学领域文献）</span><span class="en">How to judge whether a topic can be written and published: methods and sources (sports-medicine literature)</span></h2>
+<ol>
+<li><span class="zh"><b>先把方向写成一个可回答的问题。</b>用 PICO/PECO 拆成人群、干预或暴露、对照、结局。AI/预测模型类题目还要说清预测什么、给谁用、用什么数据——运动医学预测模型指南（Bullock 等，JOSPT 2021）逐步讲了这些要素。</span><span class="en blk"><b>Turn the area into an answerable question.</b> Break it into PICO/PECO. For AI or prediction-model topics also state what is predicted, for whom and from which data — the sports-medicine guide to clinical prediction models (Bullock et al., JOSPT 2021) walks through these elements.</span></li>
+<li><span class="zh"><b>查有没有人做过，包括正在做的。</b>已发表的综述查 PubMed、SPORTDiscus；在研的注册查 PROSPERO、OSF、INPLASY。运动医学里同一问题常有多篇重叠的 Meta 分析，可参考"重叠 Meta 分析的系统综述"的做法（如 Houck 等，AJSM 2017，用 Jadad 决策算法挑出证据最好的一篇）。</span><span class="en blk"><b>Check whether it has been done or is under way.</b> Search PubMed and SPORTDiscus for published reviews and PROSPERO, OSF and INPLASY for registered ones. Sports medicine often has several overlapping meta-analyses on one question; see "systematic reviews of overlapping meta-analyses" (e.g. Houck et al., AJSM 2017, using the Jadad decision algorithm).</span></li>
+<li><span class="zh"><b>估算证据量。</b>先做预检索，看原始研究够不够；干预类 Meta 分析要看 RCT 数量。本工作台的数字都是体育相关文献中的检索命中数，未经筛选。</span><span class="en blk"><b>Estimate the evidence.</b> Pre-search for enough primary studies; an intervention meta-analysis needs enough RCTs. Numbers here are unscreened hits within sport-related literature.</span></li>
+<li><span class="zh"><b>同题综述很多时，换方法而不是硬做。</b>综述结论互相矛盾时，可以做系统综述的系统综述（如 Thompson 等，Sports Med 2018，慢性踝关节不稳）；同一问题已有大量 Meta 分析时，可做伞状综述并用 AMSTAR 2 评价质量（如 Poon 等，Sports Med 2025，硝酸盐补充：20 篇 Meta 分析多数质量低或极低）。</span><span class="en blk"><b>When many reviews exist, change the method.</b> If reviews conflict, a systematic review of systematic reviews helps (e.g. Thompson et al., Sports Med 2018, chronic ankle instability); if a question has many meta-analyses, an umbrella review with AMSTAR 2 appraisal is an option (e.g. Poon et al., Sports Med 2025, dietary nitrate: most of 20 meta-analyses rated low or critically low).</span></li>
+<li><span class="zh"><b>按问题选综述类型。</b>范围综述适合梳理证据和找缺口（如 Oester 等，JSAMS 2024，按 PRISMA-ScR 报告并在 OSF 注册），不适合回答干预是否有效。</span><span class="en blk"><b>Match the review type to the question.</b> Scoping reviews map evidence and gaps (e.g. Oester et al., JSAMS 2024, PRISMA-ScR, registered on OSF) but do not answer whether an intervention works.</span></li>
+<li><span class="zh"><b>AI 类综述要把方法学讲清楚。</b>运动医学方法学者反对不透明的"黑箱"预测模型，要求报告模型开发和验证细节（Bullock 等，Sports Med 2022）；运动损伤机器学习综述（如 Van Eetvelde 等，J Exp Orthop 2021）可作为提取表和偏倚评价的参考。工具：CHARMS 提取数据，PROBAST+AI 评偏倚，诊断准确性用 QUADAS-2，报告对照 TRIPOD+AI。</span><span class="en blk"><b>Make AI review methods explicit.</b> Sports-medicine methodologists argue against opaque "black box" models and ask for full reporting of development and validation (Bullock et al., Sports Med 2022); machine-learning reviews of sports injury (e.g. Van Eetvelde et al., J Exp Orthop 2021) are templates for extraction and risk of bias. Tools: CHARMS, PROBAST+AI, QUADAS-2, TRIPOD+AI.</span></li>
+<li><span class="zh"><b>按运动医学的报告规范写。</b>PERSiST 指南（Ardern 等，BJSM 2022）给出了 PRISMA 2020 每一项在运动医学、肌骨康复和运动科学中的报告范例；入门可读 Impellizzeri 与 Bizzini 的系统综述与 Meta 分析入门（IJSPT 2012）。</span><span class="en blk"><b>Report to sports-medicine standards.</b> PERSiST (Ardern et al., BJSM 2022) gives exemplary reporting for each PRISMA 2020 item in sport and exercise medicine, musculoskeletal rehabilitation and sports science; for basics read the primer by Impellizzeri and Bizzini (IJSPT 2012).</span></li>
+<li><span class="zh"><b>选期刊看三件事。</b>近 5 年是否发过同类综述（本工作台已统计）；是否接受自由投稿的综述——例如 JSAMS 只收系统综述、范围综述和 Meta 分析，叙述性综述需要邀请；Sports Medicine 以综述为主；部分综述期刊（Clinics in…、Current … Reports）多为约稿；并避开预警期刊。</span><span class="en blk"><b>Check three things when choosing a journal:</b> similar reviews in the last 5 years (counted here); whether unsolicited reviews are accepted — JSAMS takes only systematic/scoping reviews and meta-analyses (narrative by invitation), Sports Medicine is review-focused, some review journals (Clinics in…, Current … Reports) are mostly invited; and avoid warning-list journals.</span></li>
+</ol>
+<h3><span class="zh">依据（均为运动医学/运动科学文献）</span><span class="en">Sources (all sport and exercise science literature)</span></h3>
+<ul class="reflist note" id="refList"></ul>
+</div>
+</section>
+
+<section class="view band" id="v-topics">
+<div class="filters"><label><span><span class="zh">排序</span><span class="en">Sort by</span></span><select id="tSort"></select></label><label><span><span class="zh">阶段</span><span class="en">Stage</span></span><select id="tStage"></select></label></div>
+<div class="grid2">
+<div class="scroll"><table id="tTable"><thead><tr><th><span class="zh">方向</span><span class="en">Topic</span></th><th><span class="zh">阶段</span><span class="en">Stage</span></th><th class="r"><span class="zh">近三年</span><span class="en">3 yrs</span></th><th class="r"><span class="zh">增速</span><span class="en">Growth</span></th><th class="r"><span class="zh">动量</span><span class="en">Momentum</span></th><th><span class="zh">趋势</span><span class="en">Trend</span></th></tr></thead><tbody></tbody></table></div>
+<div class="card" id="tDetail"><div class="empty"><span class="zh">在左侧选择一个方向</span><span class="en">Pick a topic on the left</span></div></div>
+</div>
+</section>
+
+<section class="view band" id="v-journals">
+<div class="filters">
+<label><span><span class="zh">搜索刊名/ISSN</span><span class="en">Search title/ISSN</span></span><input id="q"></label>
+<label><span><span class="zh">中科院分区</span><span class="en">CAS zone</span></span><select id="fZone"></select></label>
+<label><span>JCR</span><select id="fJcr"></select></label>
+<label><span><span class="zh">收录</span><span class="en">Index</span></span><select id="fWos"></select></label>
+<label><span>OA</span><select id="fOa"></select></label>
+<label><span><span class="zh">中科院大类</span><span class="en">CAS category</span></span><select id="fBig"></select></label>
+<label><span><span class="zh">大方向</span><span class="en">Broad direction</span></span><select id="fBroad"></select></label>
+<label><span><span class="zh">细分热点</span><span class="en">Topic</span></span><select id="fTopic"></select></label>
+<label><span><span class="zh">审稿≤(天)</span><span class="en">Review ≤ (days)</span></span><input id="fRt" type="number" min="0" style="width:7em"></label>
+<label><span>&nbsp;</span><span><input type="checkbox" id="fTop"> <span class="zh">只看 Top</span><span class="en">Top only</span></span></label>
+<label><span>&nbsp;</span><span><input type="checkbox" id="fSport"> <span class="zh">只看体育学科期刊</span><span class="en">Sport-science journals only</span></span></label>
+<label><span>&nbsp;</span><span><input type="checkbox" id="fNoWarn" checked> <span class="zh">排除预警</span><span class="en">Exclude warning list</span></span></label>
+<button class="ghost" id="copyBtn" type="button"><span class="zh">复制结果</span><span class="en">Copy results</span></button>
+</div>
+<p class="note" id="jCount"></p>
+<div class="scroll"><table id="jTable"><thead><tr><th data-k="name"><span class="zh">期刊</span><span class="en">Journal</span></th><th data-k="zone"><span class="zh">中科院</span><span class="en">CAS</span></th><th data-k="jcr">JCR</th><th data-k="if" class="r">IF</th><th data-k="n" class="r"><span class="zh">体育综述</span><span class="en">Sport reviews</span></th><th data-k="n5" class="r"><span class="zh">近5年</span><span class="en">5 yrs</span></th><th data-k="trend"><span class="zh">趋势</span><span class="en">Trend</span></th><th data-k="rt" class="r"><span class="zh">审稿(天)</span><span class="en">Review (d)</span></th><th><span class="zh">录用难度</span><span class="en">Acceptance</span></th><th><span class="zh">主要方向</span><span class="en">Main directions</span></th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="view band" id="v-advisor">
+<div class="card">
+<h2><span class="zh">选刊助手</span><span class="en">Journal finder</span></h2>
+<p class="note zh">选择感兴趣的细分方向（可多选）和投稿约束，系统按"该刊近 5 年在这些方向的体育综述数量与占比、分区等级、审稿速度"综合打分，给出期刊推荐和可切入的交叉选题。</p><p class="note en">Pick topics (multiple allowed) and constraints; journals are scored on their sport reviews in these topics over 5 years (count and share), tier and review speed, with suggested crossover topics.</p>
+<h3><span class="zh">1. 感兴趣的方向</span><span class="en">1. Topics of interest</span></h3><div class="chips" id="aTopics"></div>
+<h3 style="margin-top:14px"><span class="zh">2. 投稿约束</span><span class="en">2. Constraints</span></h3>
+<div class="filters">
+<label><span><span class="zh">目标分区</span><span class="en">Target zone</span></span><select id="aZone"></select></label>
+<label><span>OA</span><select id="aOa"></select></label>
+<label><span><span class="zh">审稿上限(天)</span><span class="en">Max review (days)</span></span><input id="aRt" type="number" style="width:7em"></label>
+<label><span>&nbsp;</span><span><input type="checkbox" id="aSci" checked> <span class="zh">排除化学/材料/物理/工程类期刊</span><span class="en">Exclude chemistry/materials/physics/engineering</span></span></label>
+<label><span><span class="zh">侧重</span><span class="en">Priority</span></span><select id="aW"></select></label>
+</div>
+</div>
+<div class="grid2"><div class="card"><h2><span class="zh">推荐期刊</span><span class="en">Recommended journals</span></h2><div id="aOut"></div></div><div class="card"><h2><span class="zh">可切入的交叉选题</span><span class="en">Crossover topics</span></h2><div id="aPairs"></div></div></div>
+</section>
+
+<section class="view band" id="v-advice"><div id="adviceBox"></div></section>
+<section class="view band" id="v-about"><div class="card" id="aboutBox"></div></section>
+<aside class="sheet" id="sheet" aria-label="Journal details"></aside>
