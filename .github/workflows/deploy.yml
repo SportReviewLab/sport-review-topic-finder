@@ -1,0 +1,48 @@
+# Publishes the site on GitHub Pages and refreshes the PubMed data every day at 21:40 Beijing/Singapore time (13:40 UTC).
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+name: Update data and deploy site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '40 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Fetch new reviews from PubMed
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node scripts/update_live.mjs
+        env:
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+      - name: Save data/live.json in the repository
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live.json
+          git diff --cached --quiet || git commit -m "Update live PubMed data"
+          git push
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5
