@@ -1,0 +1,41 @@
+"""Workbench-ready blocks (A/B/C/D) for the literature-guidance picks (g), angles (a) and saturated directions (r)."""
+from wb_defs import M, T, AI4, LLM4
+from lit_defs import HAM, ACLR, TEND, RT, HIIT, CONC, ATHL, INJ, ACL
+
+B4 = lambda A=(), B=(), C=(), D=(): {'A': list(A), 'B': list(B), 'C': list(C), 'D': list(D)}
+PICKS = {
+ 'P1': dict(topic=49, design='assoc', blocks=B4([T('wearable'), T('wearables'), T('inertial measurement unit'), T('accelerometer'), T('IMU')],
+             [T('tibial acceleration'), T('tibial shock'), T('cadence'), T('ground contact time'), T('running biomechanics')],
+             [T('injury'), T('injuries'), M('Athletic Injuries')], [T('runners'), M('Running')])),
+ 'P2': dict(topic=42, design='map', blocks=B4([T('digital twin'), T('digital twins')])),
+ 'P3': dict(topic=54, design='assoc', blocks=B4([T('para athletes'), T('para-athletes'), T('Paralympic'), T('athletes with disabilities'), T('Paralympians')],
+             [M('Mental Health'), T('mental health'), T('depression'), T('anxiety'), T('eating disorders')])),
+ 'P4': dict(topic=37, design='map', blocks=B4([M('Menopause'), T('menopause'), T('perimenopause'), T('perimenopausal'), T('menopausal')],
+             [T('athletes'), T('athlete'), T('masters athletes'), T('female athletes'), T('sportswomen')])),
+ 'A1': dict(topic=35, design='assoc', blocks=B4([M('Postpartum Period'), T('postpartum'), T('postnatal'), T('post-partum')],
+             [T('return to sport'), T('return to running'), T('return to play'), T('elite athletes'), T('athletes')])),
+ 'A2': dict(topic=1, design='pred', blocks=B4([M('Brain Concussion'), T('concussion'), T('sport-related concussion')],
+             [T('GFAP'), T('UCH-L1'), T('neurofilament light'), T('blood biomarkers'), T('S100B')], [M('Athletes'), T('athletes'), T('sport'), T('sports')])),
+ 'A3': dict(topic=46, design='int', blocks=B4([M('Athletes'), T('athletes'), T('athlete')], [T('mental health literacy'), T('help-seeking'), T('help seeking'), T('stigma')])),
+ 'A4': dict(topic=3, design='assoc', blocks=B4(HAM, [T('female'), T('women'), T('female athletes')])),
+ 'A5': dict(topic=44, design='pred', blocks=B4(AI4, [T('joint moment'), T('joint moments'), T('joint kinetics'), T('knee abduction moment')],
+             [T('inertial measurement unit'), T('IMU'), T('wearable'), T('wearables')])),
+ 'A6': dict(topic=12, design='map', blocks=B4(LLM4, [T('sports nutrition'), T('sport nutrition'), T('nutrition'), T('dietary')], [T('athletes'), T('sport'), T('sports'), T('exercise')])),
+ 'A7': dict(topic=54, design='pred', blocks=B4([T('wheelchair'), T('wheelchair users'), T('spinal cord injury')],
+             [M('Accelerometry'), T('accelerometer'), T('smartwatch'), T('activity monitor'), T('wearable')], [T('physical activity'), T('energy expenditure')])),
+ 'R1': dict(topic=42, design='pred', blocks=B4(AI4, INJ, [T('external validation'), T('temporal validation'), T('calibration'), T('risk of bias'), T('PROBAST')])),
+ 'R2': dict(topic=0, design='pred', blocks=B4(AI4, ACL)),
+ 'R3': dict(topic=56, design='map', blocks=B4(LLM4, [T('exercise prescription'), T('exercise program'), T('exercise programme'), T('training program'), T('training plan')])),
+ 'R4': dict(topic=42, design='map', blocks=B4(AI4, [M('Sports Medicine'), T('sports medicine'), T('sports science'), M('Athletic Injuries')], [T('risk of bias'), T('reporting quality'), T('TRIPOD'), T('PROBAST')])),
+ 'R5': dict(topic=42, design='map', blocks=B4([T('ethics'), T('ethical'), T('privacy')], [T('artificial intelligence'), T('machine learning'), T('wearable'), T('athlete monitoring')], ATHL + [T('sport')])),
+ 'R6': dict(topic=0, design='int', blocks=B4(ACLR, [T('psychological readiness'), T('ACL-RSI'), T('sex differences'), T('blood flow restriction'), T('female')])),
+ 'R7': dict(topic=6, design='int', blocks=B4([T('exercise snacks'), T('exercise snack'), T('exercise snacking'), T('VILPA')])),
+ 'R8': dict(topic=6, design='int', blocks=B4(HIIT, [T('cognitive'), T('cognition'), T('executive function')], [T('children'), T('adolescents'), T('students')])),
+ 'R9': dict(topic=5, design='int', blocks=B4([T('velocity-based training'), T('velocity based training'), T('velocity-based resistance training')])),
+ 'R10': dict(topic=36, design='assoc', blocks=B4([M('Menstrual Cycle'), T('menstrual cycle'), T('menstrual phase')], [T('injury'), T('injuries'), T('injury risk')], ATHL + [T('sport'), T('sports')])),
+ 'R11': dict(topic=36, design='assoc', blocks=B4([M('Urinary Incontinence'), T('urinary incontinence'), T('pelvic floor')], [T('athletes'), T('female athletes'), T('sportswomen'), T('high-impact')])),
+ 'R12': dict(topic=54, design='map', blocks=B4(CONC, [T('para athletes'), T('para-athletes'), T('Paralympic'), T('athletes with disabilities'), T('para sport')])),
+ 'R13': dict(topic=2, design='int', blocks=B4(TEND, [T('isometric'), T('isometric exercise'), T('isometric contraction')])),
+ 'R14': dict(topic=46, design='assoc', blocks=B4([T('coaches'), T('coach'), T('coaching')], [M('Mental Health'), T('mental health'), T('burnout'), T('depression'), T('anxiety')], [T('sport'), T('sports'), T('athletes')])),
+ 'R15': dict(topic=1, design='int', blocks=B4(CONC, [T('aerobic exercise'), T('exercise treatment'), T('subsymptom'), T('sub-symptom')])),
+}
